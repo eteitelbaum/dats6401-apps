@@ -10,8 +10,10 @@ Homework apps for DATS 6401 (Visualization of Complex Data), GWU.
 | 4 | Temporal patterns in strike activity (GDELT) | [week-4/hw4_app.py](week-4/hw4_app.py) |
 | 5 | Where and when strikes happen: animated ADM-1 map linked to the time series | [week-5/hw5_app.py](week-5/hw5_app.py) |
 | 6 | Where do the defectors go? Party-switching network in India (TCPD) | [week-6/hw6_app.py](week-6/hw6_app.py) |
+| 7 | Topics in reports on India's Maoist insurgency (SATP, BERTopic) | [week-7/maoist_topics_app.py](week-7/maoist_topics_app.py) |
 
-Run locally: `pip install -r requirements.txt`, then `streamlit run week-N/hwN_app.py`.
+Run locally: `pip install -r requirements.txt`, then `streamlit run week-N/hwN_app.py`
+(week 7: `streamlit run week-7/maoist_topics_app.py`).
 
 ## License
 
@@ -27,4 +29,16 @@ reusing them.
   Week 5 also uses administrative boundaries from [GADM](https://gadm.org/).
 - **Week 6:** the Lok Dhaba election data and the Political Parties of India dataset
   from the Trivedi Centre for Political Data (TCPD), Ashoka University.
+- **Week 7:** incident reports on India's Maoist insurgency (2005–2016) from the
+  [South Asia Terrorism Portal](https://www.satp.org) (SATP), hand-coded by the team behind
+  Teitelbaum, Shaik and Sharma (2026), "The Limits and Promise of Automated Event Coding:
+  Evidence from the South Asia Terrorism Portal,"
+  [SSRN Working Paper](https://dx.doi.org/10.2139/ssrn.6163986). The codings are released
+  under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in
+  [code-satp](https://github.com/eteitelbaum/code-satp). `week-7/data/` contains **no SATP
+  text**: only those codings, BERTopic topic assignments and 2-D map coordinates, topic
+  words, and word counts by state and year. The incident summaries themselves are covered by
+  SATP's [terms of use](https://www.satp.org/disclaimer). `week-7/fit_satp.py` rebuilds the
+  data files from a local copy of `code-satp`; it also needs `bertopic` and
+  `sentence-transformers`, which the deployed app does not.
 - **Weeks 1–3:** example datasets that ship with the plotting libraries used.

@@ -2,3 +2,6 @@
 __pycache__/
 .DS_Store
 .vscode/
+
+# week 7: local-only fit artifacts (embeddings; saved model holds SATP text)
+week-7/local/
