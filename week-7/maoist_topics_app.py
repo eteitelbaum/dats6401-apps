@@ -104,7 +104,8 @@ with tab_map:
 
     fig, ax = plt.subplots(figsize=(9, 6))
     ax.scatter(points["x"], points["y"], s=2, color="lightgrey")          # all incidents
-    colors = {"Maoist": "#d62728", "Security": "#1f77b4", "Unknown": "#7f7f7f"}   # red, blue, grey
+    colors = {"Maoist": "#d62728", "Security": "#1f77b4", "Unknown": "#7f7f7f",   # red, blue, grey
+              "Civilians": "#2ca02c", "Non-Maoist Armed Group": "#ff7f0e"}   # green, orange
     for label, grp in sel.groupby(color_by):                               # selection in color
         ax.scatter(grp["x"], grp["y"], s=3, alpha=0.7, label=label, color=colors.get(label))
     ax.legend(title=legend_titles[color_by], markerscale=4, fontsize=8,
