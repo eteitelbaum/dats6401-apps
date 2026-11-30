@@ -11,9 +11,11 @@ Homework apps for DATS 6401 (Visualization of Complex Data), GWU.
 | 5 | Where and when strikes happen: animated ADM-1 map linked to the time series | [week-5/hw5_app.py](week-5/hw5_app.py) |
 | 6 | Where do the defectors go? Party-switching network in India (TCPD) | [week-6/hw6_app.py](week-6/hw6_app.py) |
 | 7 | Topics in reports on India's Maoist insurgency (SATP, BERTopic) | [week-7/maoist_topics_app.py](week-7/maoist_topics_app.py) |
+| 8 | Brick kilns from space: does a simple model look at the kiln? (SentinelKilnDB) | [week-8/app_kiln_browser.py](week-8/app_kiln_browser.py) |
 
 Run locally: `pip install -r requirements.txt`, then `streamlit run week-N/hwN_app.py`
-(week 7: `streamlit run week-7/maoist_topics_app.py`).
+(week 7: `streamlit run week-7/maoist_topics_app.py`; week 8:
+`streamlit run week-8/app_kiln_browser.py`).
 
 ## License
 
@@ -41,4 +43,13 @@ reusing them.
   SATP's [terms of use](https://www.satp.org/disclaimer). `week-7/fit_satp.py` rebuilds the
   data files from a local copy of `code-satp`; it also needs `bertopic` and
   `sentence-transformers`, which the deployed app does not.
+- **Week 8:** Sentinel-2 image tiles and kiln labels from SentinelKilnDB (Mondal et al.,
+  NeurIPS 2025 Datasets & Benchmarks), distributed on
+  [Hugging Face](https://huggingface.co/datasets/SustainabilityLabIITGN/SentinelKilnDB) under
+  CC BY-NC 4.0 (the [project repo](https://github.com/rishabh-mondal/SENTINELKILNDB_NeurIPS_2025)
+  lists CC BY-NC-SA 4.0). `week-8/data/` holds files derived from the dataset's test split:
+  a 1,481-tile sample of the images, tile and box tables, and a logistic regression trained on
+  64×64 grayscale versions of the tiles. They are shared under CC BY-NC-SA 4.0, for
+  non-commercial use only. `week-8/kiln_prep.ipynb` rebuilds them from `test/test.parquet`
+  (608 MB, not included).
 - **Weeks 1–3:** example datasets that ship with the plotting libraries used.
