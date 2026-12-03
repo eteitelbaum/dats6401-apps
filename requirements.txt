@@ -11,3 +11,6 @@ statsmodels==0.15.0
 networkx==3.7
 pyvis==0.3.2
 wordcloud==1.9.6
+geopandas==1.2.0
+folium==1.0.0
+streamlit-folium==0.27.4

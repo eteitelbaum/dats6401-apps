@@ -12,10 +12,11 @@ Homework apps for DATS 6401 (Visualization of Complex Data), GWU.
 | 6 | Where do the defectors go? Party-switching network in India (TCPD) | [week-6/hw6_app.py](week-6/hw6_app.py) |
 | 7 | Topics in reports on India's Maoist insurgency (SATP, BERTopic) | [week-7/maoist_topics_app.py](week-7/maoist_topics_app.py) |
 | 8 | Brick kilns from space: does a simple model look at the kiln? (SentinelKilnDB) | [week-8/app_kiln_browser.py](week-8/app_kiln_browser.py) |
+| Midterm | Maoist violence in India, 2005–2016: district map, coded events over time, words in reports (SATP, SHRUG) | [midterm/app.py](midterm/app.py) |
 
 Run locally: `pip install -r requirements.txt`, then `streamlit run week-N/hwN_app.py`
 (week 7: `streamlit run week-7/maoist_topics_app.py`; week 8:
-`streamlit run week-8/app_kiln_browser.py`).
+`streamlit run week-8/app_kiln_browser.py`; midterm: `streamlit run midterm/app.py`).
 
 ## License
 
@@ -52,4 +53,13 @@ reusing them.
   64×64 grayscale versions of the tiles. They are shared under CC BY-NC-SA 4.0, for
   non-commercial use only. `week-8/kiln_prep.ipynb` rebuilds them from `test/test.parquet`
   (608 MB, not included).
+- **Midterm:** the same SATP codings as week 7 (CC BY 4.0), plus 2011 Census district and
+  state boundaries and population from [SHRUG](https://www.devdatalab.org/shrug) v2.2
+  (Asher, Lunt, Matsuura and Novosad 2021), under
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): the boundary files
+  are for non-commercial use only. `midterm/data/` contains **no SATP text**: the codings
+  (without the report summaries or the coders' free-text damage descriptions) and word
+  counts by state, year and action taker. `midterm/data/README.md` lists every file;
+  `midterm/prep_data.py` and `midterm/prep_boundaries.py` rebuild them from local copies of
+  `code-satp` and SHRUG.
 - **Weeks 1–3:** example datasets that ship with the plotting libraries used.
